@@ -13,7 +13,12 @@
 }
 
 html {
-  background: var(--bg);
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(70, 110, 190, 0.22), transparent 55%),
+    radial-gradient(ellipse at 90% 110%, rgba(110, 90, 200, 0.14), transparent 50%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 body {
@@ -22,14 +27,19 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
-  background:
-    radial-gradient(ellipse at 20% -10%, rgba(70, 110, 190, 0.22), transparent 55%),
-    radial-gradient(ellipse at 90% 110%, rgba(110, 90, 200, 0.14), transparent 50%),
-    var(--bg);
 }
 
 a {
   color: var(--accent);
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .top {
