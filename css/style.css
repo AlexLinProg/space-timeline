@@ -71,3 +71,33 @@ a {
   margin: 0 auto;
   padding: 24px;
 }
+
+.card {
+  margin: 0 0 20px;
+  padding: 20px 22px;
+  border: 1px solid rgba(160, 200, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(14, 22, 40, 0.6);
+}
+
+.card-date {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.card-title {
+  margin: 4px 0 2px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.card-meta {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-text {
+  margin: 0;
+}
