@@ -1,4 +1,5 @@
-[
+// Missions data. Plain JSON, wrapped so the page works from file://
+window.MISSIONS = [
   {
     "id": "sputnik-1",
     "name": "Sputnik 1",
@@ -149,4 +150,4 @@
     "summary": "A huge infrared telescope with a gold mirror. It sees very early galaxies and the air of distant planets.",
     "link": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
   }
-]
+];

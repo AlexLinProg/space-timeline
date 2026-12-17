@@ -26,7 +26,6 @@
     }
   }
 
-  fetch("data/missions.json")
-    .then((res) => res.json())
-    .then(render);
+  // data comes from data/missions.js, fetch() does not work when the page is opened as a file
+  render(window.MISSIONS || []);
 })();
