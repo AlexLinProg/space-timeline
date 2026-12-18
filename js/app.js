@@ -23,7 +23,15 @@
 
   function render(missions) {
     root.innerHTML = "";
+    let decade = null;
     missions.forEach((m, i) => {
+      const d = Math.floor(Number(m.date.slice(0, 4)) / 10) * 10;
+      if (d !== decade) {
+        decade = d;
+        const mark = el("div", "tl-decade");
+        mark.append(el("span", "", d + "s"));
+        root.append(mark);
+      }
       const item = el("article", "tl-item " + (i % 2 ? "right" : "left"));
       item.append(el("span", "tl-dot"), card(m));
       root.append(item);
