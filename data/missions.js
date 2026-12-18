@@ -291,6 +291,16 @@ window.MISSIONS = [
     "link": "https://en.wikipedia.org/wiki/Mars_Pathfinder"
   },
   {
+    "id": "cassini-huygens",
+    "name": "Cassini-Huygens",
+    "date": "1997-10-15",
+    "type": "orbiter",
+    "country": "USA, Europe",
+    "target": "Saturn",
+    "summary": "Orbited Saturn for 13 years. Its Huygens probe landed on Titan, the farthest landing ever made.",
+    "link": "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens"
+  },
+  {
     "id": "iss",
     "name": "ISS",
     "date": "1998-11-20",
@@ -299,6 +309,46 @@ window.MISSIONS = [
     "target": "Earth orbit",
     "summary": "The first module, Zarya, was launched in 1998. People have lived on the station without a break since 2000.",
     "link": "https://en.wikipedia.org/wiki/International_Space_Station"
+  },
+  {
+    "id": "hayabusa",
+    "name": "Hayabusa",
+    "date": "2003-05-09",
+    "type": "sample return",
+    "country": "Japan",
+    "target": "Asteroid Itokawa",
+    "summary": "The first mission to bring dust from an asteroid back to Earth, in 2010, after many technical problems.",
+    "link": "https://en.wikipedia.org/wiki/Hayabusa"
+  },
+  {
+    "id": "spirit",
+    "name": "Spirit",
+    "date": "2003-06-10",
+    "type": "rover",
+    "country": "USA",
+    "target": "Mars",
+    "summary": "One of two twin rovers. Spirit worked for six years, its twin Opportunity for almost fifteen.",
+    "link": "https://en.wikipedia.org/wiki/Spirit_(rover)"
+  },
+  {
+    "id": "shenzhou-5",
+    "name": "Shenzhou 5",
+    "date": "2003-10-15",
+    "type": "crewed",
+    "country": "China",
+    "target": "Earth orbit",
+    "summary": "Yang Liwei became the first Chinese astronaut. China became the third country to send a person to orbit on its own.",
+    "link": "https://en.wikipedia.org/wiki/Shenzhou_5"
+  },
+  {
+    "id": "rosetta",
+    "name": "Rosetta",
+    "date": "2004-03-02",
+    "type": "orbiter",
+    "country": "Europe",
+    "target": "Comet 67P",
+    "summary": "The first spacecraft to orbit a comet. Its lander Philae touched down on the comet in 2014.",
+    "link": "https://en.wikipedia.org/wiki/Rosetta_(spacecraft)"
   },
   {
     "id": "new-horizons",
@@ -311,6 +361,16 @@ window.MISSIONS = [
     "link": "https://en.wikipedia.org/wiki/New_Horizons"
   },
   {
+    "id": "kepler",
+    "name": "Kepler",
+    "date": "2009-03-07",
+    "type": "telescope",
+    "country": "USA",
+    "target": "Sun orbit",
+    "summary": "A planet hunter. It found thousands of planets around other stars by watching them dim.",
+    "link": "https://en.wikipedia.org/wiki/Kepler_space_telescope"
+  },
+  {
     "id": "curiosity",
     "name": "Curiosity",
     "date": "2011-11-26",
@@ -321,6 +381,86 @@ window.MISSIONS = [
     "link": "https://en.wikipedia.org/wiki/Curiosity_(rover)"
   },
   {
+    "id": "mangalyaan",
+    "name": "Mars Orbiter Mission",
+    "date": "2013-11-05",
+    "type": "orbiter",
+    "country": "India",
+    "target": "Mars",
+    "summary": "India's first Mars mission. It reached Mars orbit on the first try and on a small budget.",
+    "link": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission"
+  },
+  {
+    "id": "osiris-rex",
+    "name": "OSIRIS-REx",
+    "date": "2016-09-08",
+    "type": "sample return",
+    "country": "USA",
+    "target": "Asteroid Bennu",
+    "summary": "Collected rocks and dust from asteroid Bennu and dropped them back to Earth in 2023.",
+    "link": "https://en.wikipedia.org/wiki/OSIRIS-REx"
+  },
+  {
+    "id": "parker-solar-probe",
+    "name": "Parker Solar Probe",
+    "date": "2018-08-12",
+    "type": "orbiter",
+    "country": "USA",
+    "target": "Sun",
+    "summary": "Flies through the outer atmosphere of the Sun. It is the closest and fastest spacecraft ever made.",
+    "link": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+  },
+  {
+    "id": "change-4",
+    "name": "Chang'e 4",
+    "date": "2018-12-07",
+    "type": "lander",
+    "country": "China",
+    "target": "Moon",
+    "summary": "The first soft landing on the far side of the Moon, in January 2019, with the Yutu-2 rover.",
+    "link": "https://en.wikipedia.org/wiki/Chang%27e_4"
+  },
+  {
+    "id": "crew-dragon-demo-2",
+    "name": "Crew Dragon Demo-2",
+    "date": "2020-05-30",
+    "type": "crewed",
+    "country": "USA",
+    "target": "ISS",
+    "summary": "The first crewed orbital flight on a spacecraft built by a private company. Two astronauts flew to the ISS.",
+    "link": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2"
+  },
+  {
+    "id": "perseverance",
+    "name": "Perseverance",
+    "date": "2020-07-30",
+    "type": "rover",
+    "country": "USA",
+    "target": "Mars",
+    "summary": "Collects rock samples on Mars. It brought the Ingenuity helicopter, the first powered flight on another planet.",
+    "link": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+  },
+  {
+    "id": "change-5",
+    "name": "Chang'e 5",
+    "date": "2020-11-23",
+    "type": "sample return",
+    "country": "China",
+    "target": "Moon",
+    "summary": "Brought about 1.7 kg of Moon rocks to Earth, the first new lunar samples since 1976.",
+    "link": "https://en.wikipedia.org/wiki/Chang%27e_5"
+  },
+  {
+    "id": "dart",
+    "name": "DART",
+    "date": "2021-11-24",
+    "type": "impactor",
+    "country": "USA",
+    "target": "Asteroid Dimorphos",
+    "summary": "A test of planetary defense. It crashed into a small asteroid and changed its orbit.",
+    "link": "https://en.wikipedia.org/wiki/Double_Asteroid_Redirection_Test"
+  },
+  {
     "id": "jwst",
     "name": "James Webb",
     "date": "2021-12-25",
@@ -329,5 +469,15 @@ window.MISSIONS = [
     "target": "Sun-Earth L2",
     "summary": "A huge infrared telescope with a gold mirror. It sees very early galaxies and the air of distant planets.",
     "link": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+    "id": "chandrayaan-3",
+    "name": "Chandrayaan-3",
+    "date": "2023-07-14",
+    "type": "lander",
+    "country": "India",
+    "target": "Moon",
+    "summary": "The first landing near the Moon's south pole, in August 2023, with the small Pragyan rover.",
+    "link": "https://en.wikipedia.org/wiki/Chandrayaan-3"
   }
 ];
