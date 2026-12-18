@@ -8,9 +8,17 @@
     return node;
   }
 
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  // "1957-10-04" -> "4 Oct 1957", no Date() so there is no timezone shift
+  function niceDate(iso) {
+    const [y, m, d] = iso.split("-");
+    return Number(d) + " " + MONTHS[Number(m) - 1] + " " + y;
+  }
+
   function card(m) {
     const box = el("div", "card");
-    const date = el("time", "card-date", m.date);
+    const date = el("time", "card-date", niceDate(m.date));
     date.dateTime = m.date;
     box.append(
       date,
