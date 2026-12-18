@@ -67,13 +67,58 @@ a {
 }
 
 #timeline {
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 24px 24px 80px;
+}
+
+/* the line in the middle */
+#timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent, var(--line) 6%, var(--line) 94%, transparent);
+}
+
+.tl-item {
+  position: relative;
+  width: 50%;
+  margin-bottom: 24px;
+}
+
+.tl-item.left {
+  padding-right: 44px;
+}
+
+.tl-item.right {
+  margin-left: 50%;
+  padding-left: 44px;
+}
+
+.tl-dot {
+  position: absolute;
+  top: 26px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(143, 220, 255, 0.12), 0 0 14px rgba(143, 220, 255, 0.7);
+}
+
+.tl-item.left .tl-dot {
+  right: -5.5px;
+}
+
+.tl-item.right .tl-dot {
+  left: -5.5px;
 }
 
 .card {
-  margin: 0 0 20px;
   padding: 20px 22px;
   border: 1px solid rgba(160, 200, 255, 0.14);
   border-radius: 14px;
