@@ -60,5 +60,32 @@
 
   // data comes from data/missions.js, fetch() does not work when the page is opened as a file
   const missions = (window.MISSIONS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  render(missions);
+
+  // empty set means "all types"
+  const state = { types: new Set() };
+
+  function update() {
+    const list = missions.filter((m) => state.types.size === 0 || state.types.has(m.type));
+    render(list);
+    for (const chip of chipsBox.children) {
+      chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
+    }
+  }
+
+  const chipsBox = document.getElementById("type-chips");
+  const ORDER = ["crewed", "station", "satellite", "telescope", "flyby", "orbiter", "lander", "rover", "sample return", "impactor"];
+  const types = [...new Set(missions.map((m) => m.type))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  for (const t of types) {
+    const chip = el("button", "chip", t);
+    chip.type = "button";
+    chip.dataset.type = t;
+    chip.addEventListener("click", () => {
+      if (state.types.has(t)) state.types.delete(t);
+      else state.types.add(t);
+      update();
+    });
+    chipsBox.append(chip);
+  }
+
+  update();
 })();
