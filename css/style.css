@@ -108,6 +108,11 @@ a {
   margin-bottom: 24px;
 }
 
+/* pull every next card up a bit, so there are no big holes between the sides */
+.tl-item + .tl-item {
+  margin-top: -84px;
+}
+
 .tl-item.left {
   padding-right: 44px;
 }
