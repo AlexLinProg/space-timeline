@@ -20,12 +20,24 @@
     const box = el("div", "card");
     const date = el("time", "card-date", niceDate(m.date));
     date.dateTime = m.date;
+    const badge = el("span", "badge", m.type);
+    badge.dataset.type = m.type;
+    const head = el("div", "card-head");
+    head.append(date, badge);
+
     box.append(
-      date,
+      head,
       el("h2", "card-title", m.name),
       el("p", "card-meta", m.country + " · " + m.target),
       el("p", "card-text", m.summary)
     );
+    if (m.link) {
+      const a = el("a", "card-link", "Read more");
+      a.href = m.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      box.append(a);
+    }
     return box;
   }
 
