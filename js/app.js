@@ -61,16 +61,59 @@
   // data comes from data/missions.js, fetch() does not work when the page is opened as a file
   const missions = (window.MISSIONS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
 
+  const yearOf = (m) => Number(m.date.slice(0, 4));
+  const minYear = Math.min(...missions.map(yearOf));
+  const maxYear = Math.max(...missions.map(yearOf));
+
   // empty set means "all types"
-  const state = { types: new Set() };
+  const state = { types: new Set(), from: minYear, to: maxYear };
 
   function update() {
-    const list = missions.filter((m) => state.types.size === 0 || state.types.has(m.type));
+    const list = missions.filter((m) => {
+      const y = yearOf(m);
+      if (y < state.from || y > state.to) return false;
+      return state.types.size === 0 || state.types.has(m.type);
+    });
     render(list);
     for (const chip of chipsBox.children) {
       chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
     }
+    showYears();
   }
+
+  const fromInput = document.getElementById("year-from");
+  const toInput = document.getElementById("year-to");
+  const fill = document.querySelector(".range-fill");
+  const yearOut = document.getElementById("year-out");
+
+  for (const input of [fromInput, toInput]) {
+    input.min = minYear;
+    input.max = maxYear;
+    input.step = 1;
+  }
+  fromInput.value = state.from;
+  toInput.value = state.to;
+
+  function showYears() {
+    const span = maxYear - minYear || 1;
+    fill.style.left = ((state.from - minYear) / span) * 100 + "%";
+    fill.style.right = ((maxYear - state.to) / span) * 100 + "%";
+    yearOut.textContent = state.from + " - " + state.to;
+  }
+
+  // handles can meet but not cross
+  fromInput.addEventListener("input", () => {
+    state.from = Math.min(Number(fromInput.value), state.to);
+    fromInput.value = state.from;
+    // if both handles are at the right end, keep the left one on top so it can move back
+    fromInput.style.zIndex = state.from === maxYear ? 2 : "";
+    update();
+  });
+  toInput.addEventListener("input", () => {
+    state.to = Math.max(Number(toInput.value), state.from);
+    toInput.value = state.to;
+    update();
+  });
 
   const chipsBox = document.getElementById("type-chips");
   const ORDER = ["crewed", "station", "satellite", "telescope", "flyby", "orbiter", "lander", "rover", "sample return", "impactor"];
