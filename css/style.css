@@ -198,6 +198,45 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.search {
+  flex: 1;
+  max-width: 520px;
+  padding: 7px 14px;
+  border: 1px solid rgba(160, 200, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(4, 8, 18, 0.6);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.search::placeholder {
+  color: var(--muted);
+}
+
+.search:focus {
+  outline: none;
+  border-color: rgba(143, 220, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(143, 220, 255, 0.12);
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty {
+  position: relative;
+  margin: 40px auto;
+  max-width: 420px;
+  padding: 24px;
+  border: 1px dashed rgba(160, 200, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(8, 14, 28, 0.9);
+  color: var(--muted);
+  text-align: center;
+}
+
 #timeline {
   position: relative;
   max-width: 1100px;

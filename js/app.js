@@ -66,15 +66,26 @@
   const maxYear = Math.max(...missions.map(yearOf));
 
   // empty set means "all types"
-  const state = { types: new Set(), from: minYear, to: maxYear };
+  const state = { types: new Set(), from: minYear, to: maxYear, query: "" };
+
+  function matches(m, q) {
+    if (!q) return true;
+    const text = [m.name, m.target, m.country, m.type, m.summary].join(" ").toLowerCase();
+    return text.includes(q);
+  }
 
   function update() {
+    const q = state.query.trim().toLowerCase();
     const list = missions.filter((m) => {
       const y = yearOf(m);
       if (y < state.from || y > state.to) return false;
-      return state.types.size === 0 || state.types.has(m.type);
+      if (state.types.size > 0 && !state.types.has(m.type)) return false;
+      return matches(m, q);
     });
     render(list);
+    countBox.textContent = list.length === missions.length
+      ? missions.length + " missions"
+      : list.length + " of " + missions.length + " missions";
     for (const chip of chipsBox.children) {
       chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
     }
@@ -112,6 +123,13 @@
   toInput.addEventListener("input", () => {
     state.to = Math.max(Number(toInput.value), state.from);
     toInput.value = state.to;
+    update();
+  });
+
+  const countBox = document.getElementById("count");
+  const search = document.getElementById("search");
+  search.addEventListener("input", () => {
+    state.query = search.value;
     update();
   });
 
