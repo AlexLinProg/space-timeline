@@ -83,6 +83,9 @@
       return matches(m, q);
     });
     render(list);
+    if (list.length === 0) {
+      root.append(el("p", "empty", "Nothing matches these filters. Try a wider range of years or fewer types."));
+    }
     countBox.textContent = list.length === missions.length
       ? missions.length + " missions"
       : list.length + " of " + missions.length + " missions";
