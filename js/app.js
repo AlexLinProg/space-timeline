@@ -90,6 +90,7 @@
       ? missions.length + " missions"
       : list.length + " of " + missions.length + " missions";
     resetBtn.hidden = !isFiltered();
+    writeHash();
     for (const chip of chipsBox.children) {
       chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
     }
@@ -169,5 +170,41 @@
     chipsBox.append(chip);
   }
 
+  // filters live in the hash, like #type=rover,lander&from=1990&q=mars
+  // so a filtered view can be bookmarked or sent to someone
+  function writeHash() {
+    const p = new URLSearchParams();
+    if (state.types.size) p.set("type", [...state.types].join(","));
+    if (state.from !== minYear) p.set("from", state.from);
+    if (state.to !== maxYear) p.set("to", state.to);
+    if (state.query.trim()) p.set("q", state.query.trim());
+    const hash = p.toString().replace(/%2C/g, ",");
+    if (hash === location.hash.slice(1)) return;
+    history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search);
+  }
+
+  function readHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const year = (v, def) => {
+      const n = parseInt(v, 10);
+      return Number.isFinite(n) ? Math.min(maxYear, Math.max(minYear, n)) : def;
+    };
+    state.types = new Set((p.get("type") || "").split(",").filter((t) => types.includes(t)));
+    state.from = year(p.get("from"), minYear);
+    state.to = year(p.get("to"), maxYear);
+    if (state.from > state.to) [state.from, state.to] = [state.to, state.from];
+    state.query = p.get("q") || "";
+    fromInput.value = state.from;
+    toInput.value = state.to;
+    fromInput.style.zIndex = state.from === maxYear ? 2 : "";
+    search.value = state.query;
+  }
+
+  window.addEventListener("hashchange", () => {
+    readHash();
+    update();
+  });
+
+  readHash();
   update();
 })();
