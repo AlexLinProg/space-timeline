@@ -225,6 +225,26 @@ a {
   font-size: 0.9rem;
 }
 
+.reset {
+  margin-left: auto;
+  padding: 5px 14px;
+  border: 1px solid rgba(143, 220, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: rgba(143, 220, 255, 0.1);
+}
+
+.reset[hidden] {
+  display: none;
+}
+
 .empty {
   position: relative;
   margin: 40px auto;

@@ -89,6 +89,7 @@
     countBox.textContent = list.length === missions.length
       ? missions.length + " missions"
       : list.length + " of " + missions.length + " missions";
+    resetBtn.hidden = !isFiltered();
     for (const chip of chipsBox.children) {
       chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
     }
@@ -133,6 +134,23 @@
   const search = document.getElementById("search");
   search.addEventListener("input", () => {
     state.query = search.value;
+    update();
+  });
+
+  function isFiltered() {
+    return state.types.size > 0 || state.from !== minYear || state.to !== maxYear || state.query.trim() !== "";
+  }
+
+  const resetBtn = document.getElementById("reset");
+  resetBtn.addEventListener("click", () => {
+    state.types.clear();
+    state.from = minYear;
+    state.to = maxYear;
+    state.query = "";
+    fromInput.value = minYear;
+    toInput.value = maxYear;
+    fromInput.style.zIndex = "";
+    search.value = "";
     update();
   });
 
