@@ -257,7 +257,7 @@ window.MISSIONS = [
     "type": "station",
     "country": "USSR",
     "target": "Earth orbit",
-    "summary": "A space station built from modules over ten years. People lived on board almost without breaks for about a decade.",
+    "summary": "Built in orbit piece by piece from 1986 to 1996. Valeri Polyakov spent a record 437 days on board.",
     "link": "https://en.wikipedia.org/wiki/Mir"
   },
   {
