@@ -58,6 +58,15 @@
     });
   }
 
+  // move the glare on the card under the mouse
+  root.addEventListener("pointermove", (e) => {
+    const box = e.target.closest(".card");
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    box.style.setProperty("--mx", e.clientX - r.left + "px");
+    box.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+
   // data comes from data/missions.js, fetch() does not work when the page is opened as a file
   const missions = (window.MISSIONS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
 
