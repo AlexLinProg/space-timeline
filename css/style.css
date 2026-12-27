@@ -467,3 +467,76 @@ a {
 .card-link:hover {
   border-bottom-color: var(--accent);
 }
+
+/* phones: one column, the line goes on the left */
+@media (max-width: 720px) {
+  .top {
+    padding: 48px 16px 24px;
+  }
+
+  .filters {
+    margin: 0 12px 12px;
+    padding: 14px;
+  }
+
+  .filter-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .filter-label {
+    width: 100%;
+  }
+
+  .range-out {
+    min-width: 0;
+  }
+
+  .search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  #timeline {
+    padding: 16px 16px 60px;
+  }
+
+  #timeline::before {
+    left: 24px;
+  }
+
+  .tl-decade {
+    margin: 20px 0;
+    text-align: left;
+  }
+
+  .tl-item.left,
+  .tl-item.right {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 0 36px;
+  }
+
+  .tl-item + .tl-item {
+    margin-top: 0;
+  }
+
+  .tl-item.left .tl-dot,
+  .tl-item.right .tl-dot {
+    left: 2.5px;
+    right: auto;
+  }
+
+  .reveal .tl-item,
+  .reveal .tl-item.right {
+    transform: translateY(16px);
+  }
+
+  .reveal .tl-item.shown {
+    transform: none;
+  }
+
+  .card {
+    padding: 16px 18px;
+  }
+}
