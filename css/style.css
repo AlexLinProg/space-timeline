@@ -540,3 +540,26 @@ a {
     padding: 16px 18px;
   }
 }
+
+/* keep this last, it has to win over the rules above */
+@media (prefers-reduced-motion: reduce) {
+  .reveal .tl-item,
+  .reveal .tl-item.right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .card::after {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card::before {
+    display: none;
+  }
+}

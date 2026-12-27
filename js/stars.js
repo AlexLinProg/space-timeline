@@ -38,6 +38,10 @@
     }
   }
 
+  // people who turned off animations in the system get a still sky
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let running = false;
+
   function draw(time) {
     const dt = last ? Math.min((time - last) / 1000, 0.1) : 0;
     last = time;
@@ -58,7 +62,26 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+  }
+
+  function frame(time) {
+    if (still.matches) {
+      running = false;
+      return;
+    }
+    draw(time);
+    requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (still.matches) {
+      last = 0;
+      draw(0);
+    } else if (!running) {
+      running = true;
+      last = 0;
+      requestAnimationFrame(frame);
+    }
   }
 
   function resize() {
@@ -69,9 +92,11 @@
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     makeStars();
+    if (still.matches) draw(0);
   }
 
   window.addEventListener("resize", resize);
+  if (still.addEventListener) still.addEventListener("change", start);
   resize();
-  requestAnimationFrame(draw);
+  start();
 })();
