@@ -468,6 +468,30 @@ a {
   border-bottom-color: var(--accent);
 }
 
+/* visible focus for keyboard users */
+.chip:focus-visible,
+.reset:focus-visible,
+.card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.range input:focus {
+  outline: none;
+}
+
+.range input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(143, 220, 255, 0.35), 0 0 12px rgba(143, 220, 255, 0.8);
+}
+
+.range input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(143, 220, 255, 0.35), 0 0 12px rgba(143, 220, 255, 0.8);
+}
+
+.card:focus-within {
+  border-color: rgba(160, 210, 255, 0.35);
+}
+
 /* phones: one column, the line goes on the left */
 @media (max-width: 720px) {
   .top {
