@@ -62,6 +62,46 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    if (dt) meteor(t, dt);
+  }
+
+  // a shooting star once in a while
+  let shot = null;
+  let nextShot = rand(4, 10);
+
+  function meteor(t, dt) {
+    if (!shot) {
+      if (t < nextShot) return;
+      const angle = rand(0.25, 0.5);
+      shot = {
+        x: rand(width * 0.2, width * 0.9),
+        y: rand(0, height * 0.4),
+        vx: -Math.cos(angle) * 700,
+        vy: Math.sin(angle) * 700,
+        life: 0,
+        max: rand(0.6, 1.1)
+      };
+    }
+    shot.life += dt;
+    shot.x += shot.vx * dt;
+    shot.y += shot.vy * dt;
+    const k = shot.life / shot.max;
+    if (k >= 1) {
+      shot = null;
+      nextShot = t + rand(8, 20);
+      return;
+    }
+    // tail points back along the way it came, fades in and out
+    const tail = 0.12;
+    const grad = ctx.createLinearGradient(shot.x, shot.y, shot.x - shot.vx * tail, shot.y - shot.vy * tail);
+    grad.addColorStop(0, "rgba(220, 240, 255, " + Math.sin(k * Math.PI) * 0.9 + ")");
+    grad.addColorStop(1, "rgba(220, 240, 255, 0)");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(shot.x, shot.y);
+    ctx.lineTo(shot.x - shot.vx * tail, shot.y - shot.vy * tail);
+    ctx.stroke();
   }
 
   function frame(time) {
