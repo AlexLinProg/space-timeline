@@ -308,6 +308,22 @@ a {
   padding-right: 44px;
 }
 
+/* cards slide in when they come into view */
+.reveal .tl-item {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal .tl-item.right {
+  transform: translateX(18px);
+}
+
+.reveal .tl-item.shown {
+  opacity: 1;
+  transform: none;
+}
+
 .tl-item.right {
   margin-left: 50%;
   padding-left: 44px;

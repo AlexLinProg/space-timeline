@@ -41,7 +41,20 @@
     return box;
   }
 
+  // without IntersectionObserver the cards are just visible from the start
+  const observer = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("shown");
+          observer.unobserve(e.target);
+        }
+      }, { rootMargin: "0px 0px -40px 0px" })
+    : null;
+  if (observer) root.classList.add("reveal");
+
   function render(missions) {
+    if (observer) observer.disconnect();
     root.innerHTML = "";
     let decade = null;
     missions.forEach((m, i) => {
@@ -55,6 +68,7 @@
       const item = el("article", "tl-item " + (i % 2 ? "right" : "left"));
       item.append(el("span", "tl-dot"), card(m));
       root.append(item);
+      if (observer) observer.observe(item);
     });
   }
 
