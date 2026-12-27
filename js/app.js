@@ -82,29 +82,17 @@
   });
 
   // data comes from data/missions.js, fetch() does not work when the page is opened as a file
-  const missions = (window.MISSIONS || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-
-  const yearOf = (m) => Number(m.date.slice(0, 4));
-  const minYear = Math.min(...missions.map(yearOf));
-  const maxYear = Math.max(...missions.map(yearOf));
+  const F = window.Filters;
+  const missions = F.sortByDate(window.MISSIONS || []);
+  const bounds = F.yearBounds(missions);
+  const minYear = bounds.min;
+  const maxYear = bounds.max;
 
   // empty set means "all types"
-  const state = { types: new Set(), from: minYear, to: maxYear, query: "" };
-
-  function matches(m, q) {
-    if (!q) return true;
-    const text = [m.name, m.target, m.country, m.type, m.summary].join(" ").toLowerCase();
-    return text.includes(q);
-  }
+  let state = F.emptyState(bounds);
 
   function update() {
-    const q = state.query.trim().toLowerCase();
-    const list = missions.filter((m) => {
-      const y = yearOf(m);
-      if (y < state.from || y > state.to) return false;
-      if (state.types.size > 0 && !state.types.has(m.type)) return false;
-      return matches(m, q);
-    });
+    const list = F.apply(missions, state);
     render(list);
     if (list.length === 0) {
       root.append(el("p", "empty", "Nothing matches these filters. Try a wider range of years or fewer types."));
@@ -112,7 +100,7 @@
     countBox.textContent = list.length === missions.length
       ? missions.length + " missions"
       : list.length + " of " + missions.length + " missions";
-    resetBtn.hidden = !isFiltered();
+    resetBtn.hidden = !F.isFiltered(state, bounds);
     writeHash();
     for (const chip of chipsBox.children) {
       chip.setAttribute("aria-pressed", state.types.has(chip.dataset.type) ? "true" : "false");
@@ -130,8 +118,6 @@
     input.max = maxYear;
     input.step = 1;
   }
-  fromInput.value = state.from;
-  toInput.value = state.to;
 
   function showYears() {
     const span = maxYear - minYear || 1;
@@ -140,17 +126,24 @@
     yearOut.textContent = state.from + " - " + state.to;
   }
 
+  // put the state back into the inputs
+  function syncInputs() {
+    fromInput.value = state.from;
+    toInput.value = state.to;
+    // if both handles are at the right end, keep the left one on top so it can move back
+    fromInput.style.zIndex = state.from === maxYear ? 2 : "";
+    search.value = state.query;
+  }
+
   // handles can meet but not cross
   fromInput.addEventListener("input", () => {
     state.from = Math.min(Number(fromInput.value), state.to);
-    fromInput.value = state.from;
-    // if both handles are at the right end, keep the left one on top so it can move back
-    fromInput.style.zIndex = state.from === maxYear ? 2 : "";
+    syncInputs();
     update();
   });
   toInput.addEventListener("input", () => {
     state.to = Math.max(Number(toInput.value), state.from);
-    toInput.value = state.to;
+    syncInputs();
     update();
   });
 
@@ -161,26 +154,15 @@
     update();
   });
 
-  function isFiltered() {
-    return state.types.size > 0 || state.from !== minYear || state.to !== maxYear || state.query.trim() !== "";
-  }
-
   const resetBtn = document.getElementById("reset");
   resetBtn.addEventListener("click", () => {
-    state.types.clear();
-    state.from = minYear;
-    state.to = maxYear;
-    state.query = "";
-    fromInput.value = minYear;
-    toInput.value = maxYear;
-    fromInput.style.zIndex = "";
-    search.value = "";
+    state = F.emptyState(bounds);
+    syncInputs();
     update();
   });
 
   const chipsBox = document.getElementById("type-chips");
-  const ORDER = ["crewed", "station", "satellite", "telescope", "flyby", "orbiter", "lander", "rover", "sample return", "impactor"];
-  const types = [...new Set(missions.map((m) => m.type))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const types = F.typesOf(missions);
   for (const t of types) {
     const chip = el("button", "chip", t);
     chip.type = "button";
@@ -196,31 +178,14 @@
   // filters live in the hash, like #type=rover,lander&from=1990&q=mars
   // so a filtered view can be bookmarked or sent to someone
   function writeHash() {
-    const p = new URLSearchParams();
-    if (state.types.size) p.set("type", [...state.types].join(","));
-    if (state.from !== minYear) p.set("from", state.from);
-    if (state.to !== maxYear) p.set("to", state.to);
-    if (state.query.trim()) p.set("q", state.query.trim());
-    const hash = p.toString().replace(/%2C/g, ",");
+    const hash = F.toHash(state, bounds);
     if (hash === location.hash.slice(1)) return;
     history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search);
   }
 
   function readHash() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    const year = (v, def) => {
-      const n = parseInt(v, 10);
-      return Number.isFinite(n) ? Math.min(maxYear, Math.max(minYear, n)) : def;
-    };
-    state.types = new Set((p.get("type") || "").split(",").filter((t) => types.includes(t)));
-    state.from = year(p.get("from"), minYear);
-    state.to = year(p.get("to"), maxYear);
-    if (state.from > state.to) [state.from, state.to] = [state.to, state.from];
-    state.query = p.get("q") || "";
-    fromInput.value = state.from;
-    toInput.value = state.to;
-    fromInput.style.zIndex = state.from === maxYear ? 2 : "";
-    search.value = state.query;
+    state = F.fromHash(location.hash, types, bounds);
+    syncInputs();
   }
 
   window.addEventListener("hashchange", () => {
