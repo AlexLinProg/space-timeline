@@ -85,6 +85,14 @@
   const F = window.Filters;
   const missions = F.sortByDate(window.MISSIONS || []);
   const bounds = F.yearBounds(missions);
+
+  // no data file or an empty list: say so instead of a page with broken filters
+  if (!bounds) {
+    document.querySelector(".filters").style.display = "none";
+    root.append(el("p", "empty", "No missions to show. Check that data/missions.js is there and not empty."));
+    return;
+  }
+
   const minYear = bounds.min;
   const maxYear = bounds.max;
 
