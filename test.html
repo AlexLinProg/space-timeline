@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Space timeline - tests</title>
+  <style>
+    body { background: #070b14; color: #cfdaea; font: 15px/1.5 system-ui, sans-serif; padding: 24px; }
+    h1 { font-size: 20px; }
+    li { list-style: none; }
+    .ok { color: #7fe0b0; }
+    .fail { color: #ff8a8a; }
+    pre { margin: 2px 0 8px 20px; color: #ffc4c4; }
+  </style>
+</head>
+<body>
+  <h1>filters.js</h1>
+  <p id="summary">running...</p>
+  <ul id="results"></ul>
+
+  <script>
+    const results = [];
+
+    function same(a, b) {
+      const x = JSON.stringify(a);
+      const y = JSON.stringify(b);
+      if (x !== y) throw new Error("expected " + y + "\ngot      " + x);
+    }
+
+    function check(name, fn) {
+      try {
+        fn();
+        results.push({ name, ok: true });
+      } catch (e) {
+        results.push({ name, ok: false, error: e.message });
+      }
+    }
+  </script>
+  <script src="js/filters.js"></script>
+  <script src="test/filters.test.js"></script>
+  <script>
+    const list = document.getElementById("results");
+    for (const r of results) {
+      const li = document.createElement("li");
+      li.className = r.ok ? "ok" : "fail";
+      li.textContent = (r.ok ? "ok   " : "FAIL ") + r.name;
+      if (!r.ok) {
+        const pre = document.createElement("pre");
+        pre.textContent = r.error;
+        li.append(pre);
+        console.error(r.name + ": " + r.error);
+      }
+      list.append(li);
+    }
+    const failed = results.filter((r) => !r.ok).length;
+    document.getElementById("summary").textContent = failed
+      ? failed + " of " + results.length + " failed"
+      : "all " + results.length + " passed";
+    document.title = (failed ? "FAIL" : "ok") + " - tests";
+  </script>
+</body>
+</html>
