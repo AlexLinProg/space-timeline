@@ -16,8 +16,8 @@
 
   <section class="filters" aria-label="Filters">
     <div class="filter-row">
-      <span class="filter-label">Type</span>
-      <div class="chips" id="type-chips"></div>
+      <span class="filter-label" id="type-label">Type</span>
+      <div class="chips" id="type-chips" role="group" aria-labelledby="type-label"></div>
     </div>
     <div class="filter-row">
       <span class="filter-label">Years</span>
@@ -26,7 +26,7 @@
         <input type="range" id="year-from" aria-label="From year">
         <input type="range" id="year-to" aria-label="To year">
       </div>
-      <output class="range-out" id="year-out"></output>
+      <output class="range-out" id="year-out" for="year-from year-to"></output>
     </div>
     <div class="filter-row">
       <span class="filter-label">Find</span>
@@ -36,7 +36,7 @@
     </div>
   </section>
 
-  <main id="timeline"></main>
+  <main id="timeline" aria-label="Missions"></main>
 
   <script src="data/missions.js"></script>
   <script src="js/stars.js"></script>

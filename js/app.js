@@ -27,7 +27,7 @@
 
     box.append(
       head,
-      el("h2", "card-title", m.name),
+      el("h3", "card-title", m.name),
       el("p", "card-meta", m.country + " · " + m.target),
       el("p", "card-text", m.summary)
     );
@@ -36,6 +36,7 @@
       a.href = m.link;
       a.target = "_blank";
       a.rel = "noopener";
+      a.setAttribute("aria-label", "Read more about " + m.name);
       box.append(a);
     }
     return box;
@@ -61,7 +62,7 @@
       const d = Math.floor(Number(m.date.slice(0, 4)) / 10) * 10;
       if (d !== decade) {
         decade = d;
-        const mark = el("div", "tl-decade");
+        const mark = el("h2", "tl-decade");
         mark.append(el("span", "", d + "s"));
         root.append(mark);
       }

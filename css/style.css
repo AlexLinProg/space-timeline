@@ -279,6 +279,8 @@ a {
 .tl-decade {
   position: relative;
   margin: 24px 0 32px;
+  font-size: 1rem;
+  font-weight: 400;
   text-align: center;
 }
 
